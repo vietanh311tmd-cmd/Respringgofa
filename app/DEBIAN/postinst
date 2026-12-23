@@ -1,0 +1,4 @@
+﻿#!/bin/sh
+chmod +x /var/jb/Applications/RespringGofa.app/respring-bin 2>/dev/null || chmod +x /Applications/RespringGofa.app/respring-bin 2>/dev/null
+uicache -a 2>/dev/null || true
+exit 0

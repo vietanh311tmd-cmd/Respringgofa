@@ -1,0 +1,8 @@
+﻿Package: com.vietanh.respringgofa
+Name: Respring GOFA
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Bam icon tren man hinh chinh de Respring va dong app nen (nhu GOFA)
+Maintainer: Viet Anh <vietanh311tmd-cmd>
+Author: Viet Anh
+Section: Utilities
