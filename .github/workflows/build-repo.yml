@@ -1,0 +1,49 @@
+name: Build Jailbreak Repo
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install dpkg tools
+        run: sudo apt-get update && sudo apt-get install -y dpkg-dev gzip dos2unix
+
+      - name: Fix line endings and package DEB
+        run: |
+          dos2unix app/DEBIAN/control app/DEBIAN/postinst app/Applications/RespringGofa.app/respring-bin app/Applications/RespringGofa.app/Info.plist Release
+          mkdir -p build_pkg/DEBIAN
+          mkdir -p build_pkg/var/jb/Applications
+          mkdir -p debs
+
+          cp app/DEBIAN/control build_pkg/DEBIAN/control
+          cp app/DEBIAN/postinst build_pkg/DEBIAN/postinst
+          cp -r app/Applications/RespringGofa.app build_pkg/var/jb/Applications/
+
+          chmod 0755 build_pkg/DEBIAN/postinst
+          chmod 0755 build_pkg/var/jb/Applications/RespringGofa.app/respring-bin
+
+          dpkg-deb --root-owner-group -b build_pkg debs/com.vietanh.respringgofa_1.0.0.deb
+          rm -rf build_pkg
+
+      - name: Generate Packages Index
+        run: |
+          dpkg-scanpackages -m debs /dev/null > Packages
+          gzip -9c Packages > Packages.gz
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add debs/ Packages Packages.gz
+          git commit -m "Auto-build deb and Packages" || echo "No changes to commit"
+          git push
