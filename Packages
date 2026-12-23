@@ -3,10 +3,10 @@ Version: 1.0.0
 Architecture: iphoneos-arm64
 Maintainer: Viet Anh <vietanh311tmd-cmd>
 Filename: debs/com.vietanh.respringgofa_1.0.0.deb
-Size: 1186
-MD5sum: 2462ccc170df4edcbc79e454da453996
-SHA1: 7f2b93017e9feb0d527ecfead9c0211727e1340c
-SHA256: 42250812379407af2f1de75c0be0cd31fc631cb2aa52cf07ba8d874024c0839a
+Size: 1180
+MD5sum: d96c23cc7021603a85f2d538351aa72d
+SHA1: 052028733841e31c359ddc90cd272076071dfada
+SHA256: de36a02ac2feed8c5758be1ebfcda5f5d50313a35530618322e86b651866ecf6
 Section: Utilities
 Description: Bam icon tren man hinh chinh de Respring va dong app nen (nhu GOFA)
 Author: Viet Anh
