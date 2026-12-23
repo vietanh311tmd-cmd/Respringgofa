@@ -1,8 +1,31 @@
-﻿#!/bin/sh
-if [ -x /var/jb/usr/bin/killall ]; then
+#!/bin/sh
+
+# Tự động nhận diện đường dẫn lệnh cho cả Rootless (/var/jb) và Rootful (/)
+export PATH="/var/jb/usr/bin:/var/jb/usr/sbin:/var/jb/bin:/var/jb/sbin:/usr/bin:/usr/sbin:/bin:/sbin:$PATH"
+
+# 1. Ép đóng toàn bộ ứng dụng người dùng (App Store / sideload) đang chạy nền
+# Tất cả app người dùng đều chạy từ /var/containers/Bundle/Application/
+if command -v pkill >/dev/null 2>&1; then
+    pkill -9 -f "/var/containers/Bundle/Application/" 2>/dev/null || true
+elif command -v killall >/dev/null 2>&1; then
+    # Dự phòng: nếu máy không có pkill, dùng ps + awk để lấy PID của app người dùng
+    ps -eo pid,command 2>/dev/null | awk '/\/var\/containers\/Bundle\/Application\// {print $1}' | xargs kill -9 2>/dev/null || true
+fi
+
+# 2. Chờ nửa giây cho hệ thống giải phóng RAM
+sleep 0.5
+
+# 3. Respring sạch (ưu tiên sbreload để ổn định nhất trên iOS jailbreak)
+if [ -x /var/jb/usr/bin/sbreload ]; then
+    /var/jb/usr/bin/sbreload
+elif [ -x /usr/bin/sbreload ]; then
+    /usr/bin/sbreload
+elif [ -x /var/jb/usr/bin/killall ]; then
     /var/jb/usr/bin/killall -9 SpringBoard
 elif [ -x /usr/bin/killall ]; then
     /usr/bin/killall -9 SpringBoard
 else
     killall -9 SpringBoard
 fi
+
+exit 0
