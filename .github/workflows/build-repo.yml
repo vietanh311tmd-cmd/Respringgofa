@@ -32,7 +32,7 @@ jobs:
           chmod 0755 build_pkg/DEBIAN/postinst
           chmod 0755 build_pkg/var/jb/Applications/RespringGofa.app/respring-bin
 
-          dpkg-deb --root-owner-group -b build_pkg debs/com.vietanh.respringgofa_1.0.0.deb
+          dpkg-deb --root-owner-group -b build_pkg debs/com.vietanh.respringgofa_1.0.1.deb
           rm -rf build_pkg
 
       - name: Generate Packages Index
